@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Base application theme -->
+    <style name="Theme.NearLink" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+    <!-- Splash screen theme -->
+    <style name="Theme.NearLink.SplashScreen" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">#0A0A0F</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash_logo</item>
+        <item name="windowSplashScreenAnimationDuration">500</item>
+        <item name="postSplashScreenTheme">@style/Theme.NearLink</item>
+    </style>
+
+    <!-- Call screen theme - shows on lock screen -->
+    <style name="Theme.NearLink.Call" parent="Theme.NearLink">
+        <!-- <item name="android:windowShowWhenLocked">true</item> -->
+        <!-- <item name="android:windowTurnScreenOn">true</item> -->
+        <!-- <item name="android:windowKeepScreenOn">true</item> -->
+    </style>
+</resources>

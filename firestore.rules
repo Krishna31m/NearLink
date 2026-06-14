@@ -1,0 +1,84 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper function to check if user is logged in
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    // --- User Profiles ---
+    match /users/{userId} {
+      // Anyone logged in can read a profile to see names/avatars/nearby info
+      allow read: if isSignedIn();
+      // Only the owner can create or update their own profile
+      allow create, update: if isSignedIn() && request.auth.uid == userId;
+    }
+
+    // --- Presence ---
+    match /user_presence/{userId} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn() && request.auth.uid == userId;
+    }
+
+    // --- Locations (Nearby Feature) ---
+    match /user_locations/{userId} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn() && request.auth.uid == userId;
+    }
+
+    // --- Discovery Preferences ---
+    match /discovery_preferences/{userId} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn() && request.auth.uid == userId;
+    }
+
+    // --- Posts (Social Feed) ---
+    match /posts/{postId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+      allow update: if isSignedIn() && (
+        resource.data.userId == request.auth.uid ||
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['likes', 'likeCount', 'commentCount', 'saveCount'])
+      );
+      allow delete: if isSignedIn() && resource.data.userId == request.auth.uid;
+
+      match /comments/{commentId} {
+        allow read: if isSignedIn();
+        allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+        allow delete: if isSignedIn() && resource.data.userId == request.auth.uid;
+      }
+    }
+
+    // --- Chats & Messages ---
+    match /chats/{chatId} {
+      // Support both 'participants' and 'participantIds' for transition compatibility
+      allow read, write: if isSignedIn() && (
+        request.auth.uid in resource.data.participantIds ||
+        request.auth.uid in resource.data.participants
+      );
+
+      // Messages sub-collection
+      match /messages/{messageId} {
+        allow read: if isSignedIn() && (
+          request.auth.uid in get(/databases/$(database)/documents/chats/$(chatId)).data.participantIds ||
+          request.auth.uid in get(/databases/$(database)/documents/chats/$(chatId)).data.participants
+        );
+        allow create: if isSignedIn() && request.auth.uid == request.resource.data.senderId;
+        allow update, delete: if isSignedIn() && request.auth.uid == resource.data.senderId;
+      }
+    }
+
+    // --- Video/Audio Calls ---
+    match /calls/{callId} {
+      // Only the caller or callee can access the call signaling data
+      allow read, write: if isSignedIn() && (
+        request.auth.uid == resource.data.callerId ||
+        request.auth.uid == resource.data.calleeId ||
+        request.auth.uid == request.resource.data.callerId ||
+        request.auth.uid == request.resource.data.calleeId
+      );
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "8709006323",
+    "project_id": "nearlink-f10f7",
+    "storage_bucket": "nearlink-f10f7.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:8709006323:android:a0c9869ad0ca25c04ae886",
+        "android_client_info": {
+          "package_name": "com.nearlink"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "8709006323-e6ml4rca3sboj9j5cv4r67ur4va18mqg.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.nearlink",
+            "certificate_hash": "b8bfafa547c10831303a6a94d9c841a0f43f574a"
+          }
+        },
+        {
+          "client_id": "8709006323-j9qilqi6iklb8lmd9fd8o2v865qsnujf.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCfLyFfU-9v2wFNl1BVXOqSKLX2iKa19gA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "8709006323-j9qilqi6iklb8lmd9fd8o2v865qsnujf.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
